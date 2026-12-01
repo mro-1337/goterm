@@ -27,3 +27,5 @@ Build:  GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H windowsgui" -o got
 
 ## Android
 An Android Studio project is in `android/` (see android/README.md). It is untested Kotlin around the tested Go engine.
+download here
+https://github.com/mro-1337/goterm.android/releases/download/v1.17.1/goterm-1.17.1-android.apk
