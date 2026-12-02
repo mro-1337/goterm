@@ -1,4 +1,4 @@
-# GoTerm 1.19.1
+# GoTerm 1.19.2
 
 A Telnet / SSH / RLogin BBS terminal modelled on SyncTERM, with a built-in FTP/FTPS/SFTP two-panel file manager.
 Windows (x64, x86, arm64), Linux (x64, x86, arm64, arm; window and terminal versions) and Android.
@@ -7,8 +7,8 @@ Written in Go (standard library plus vendored x/crypto, x/sys and small audio/im
 ## Download
 Latest release: **https://github.com/mro-1337/goterm/releases/latest**
 
-The same zips are in this folder: `goterm-1.19.1-windows-x64.zip`, `-windows-x86.zip`, `-windows-arm64.zip`,
-`-linux-x64.zip`, `-linux-x86.zip`, `-linux-arm64.zip`, `-linux-arm.zip` and `goterm-1.19.1-source.zip`.
+The same zips are in this folder: `goterm-1.19.2-windows-x64.zip`, `-windows-x86.zip`, `-windows-arm64.zip`,
+`-linux-x64.zip`, `-linux-x86.zip`, `-linux-arm64.zip`, `-linux-arm.zip` and `goterm-1.19.2-source.zip`.
 Each program zip has the program(s) plus USER_GUIDE.md, CHANGELOG.md, README.md and NOTICE.md.
 Android: https://github.com/mro-1337/goterm.android/releases/latest (the APK).
 
