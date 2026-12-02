@@ -1,5 +1,68 @@
 # Changelog
 
+## 1.19.1 (2026-12-02)
+- **Select, copy and paste always work.** BBS mouse reporting is now off by default (existing installs are switched
+  too), so dragging to select text or clicking never sends mouse codes or "Enter" to the BBS. Alt+M turns BBS mouse
+  on for one call; Settings > "Ignore BBS mouse (select/copy/paste)" changes the default.
+
+## 1.19.0 (2026-12-02)
+- **Update from inside GoTerm.** It checks GitHub for a newer release at start-up (Settings > Updates... turns
+  this off) and on **F9**. *Update* downloads the zip for your system (verified HTTPS), checks the program, replaces
+  the running one and offers to restart. *Later* and *Skip* are there too. Android only reports that a new APK
+  exists. See the User Guide.
+- Settings: *Start fullscreen* and *Ignore host resize requests* moved into *Display options*; new *Updates...* page.
+
+## 1.18.1 (2026-12-02)
+- **New dialing directory layout.** The list is shorter and a *Commands* panel under it lists every key, grouped
+  (Call, Find, Directory, Program) with a plain description. The status bar now only shows the essentials:
+  F1 Help, Enter Dial, Ins Add, E Edit, / Find, F10 Quit, F2 Settings.
+- **Nothing bleeds off the screen.** Dialogs are kept inside the window; long forms (Settings) scroll with arrows
+  and buttons line up inside the frame.
+- **Settings** now has *Color palette...* directly (and *Themes & borders...*).
+- **Import a list** asks first: syncterm.bbsdev.net, ipingthereforeiam.com, any web address, or a file.
+- **Midnight Cyan** is the default theme for new installs.
+- The three sample BBSes that came with a new install are gone (removed from existing directories too).
+- PgUp/PgDn scrolling the scrollback is the Settings check box *PgUp/PgDn scroll the scrollback* (Shift+PgUp always works).
+- Spelling: "color" everywhere.
+
+## 1.18.0 (2026-12-01)
+- **RIPscrip graphics.** GoTerm can now show RIP pictures, menus and buttons, ported from SyncTERM's engine.
+  Off by default: Settings > *RIPscrip graphics (next call)* (1.54 or 3.0). Answers the host's `ESC [ !` query,
+  draws lines, shapes, fills, patterns, the EGA palette, the bitmap and stroke fonts, viewports and text windows,
+  and handles mouse regions and buttons (click or hot key). Icons (.ICN), text variables, scene files and the
+  RIPscrip 2/3 polygon-Bezier commands are not done yet. See the User Guide.
+
+## 1.17.2 (2026-12-01)
+- **Fix: "failed to verify certificate: x509: certificate signed by unknown authority" when importing a directory
+  from the web (seen on Android).** GoTerm now also reads the phone's own certificate folders, and if the
+  certificate still cannot be verified it downloads the list anyway.
+
+## 1.17.1 (2026-12-01)
+- **Android: screen rotation and a bigger picture.** The menu now has *Screen rotation* (auto, landscape or
+  portrait), *Full screen* (hides the status and navigation bars, on by default), *Stretch to fill the screen*
+  (uses the whole display instead of keeping the 4:3 shape) and *Key bar* (hide it for more room; a small menu
+  button stays in the corner). Choices are remembered.
+
+## 1.17.0 (2026-12-01)
+- **Picture masks (MFILE).** `DrawJXL` and `DrawPPM` now draw through a mask: `MFILE=<stored P4 PBM>` (or `MASK=`
+  with `MW=`/`MH=`), with `MX=`/`MY=` for where to start in the mask. Funeral Quest's people and objects no longer
+  appear in a black box over their backgrounds. A missing or unreadable mask draws the whole picture, like SyncTERM.
+- Stored pictures and masks now stay in memory (up to 64 MB, oldest dropped first) and are listed by `C;L`, so a
+  door can see what it has already sent.
+- **Cozmo's Modem sound.** New setting that plays a modem handshake while connecting. Off by default; volume
+  25%, 50% or 100%.
+
+## 1.16.4 (2026-11-22)
+- **Fix: Synchronet logged "Failed to activate font" on every login and paused about 3 seconds for each of 4 font
+  slots.** GoTerm now understands the CTerm font select command (`CSI Ps1;Ps2 SP D`) and answers the font state
+  query (`CSI = 1 n`) like SyncTERM does. Font 0 (CP437, the font GoTerm draws) is accepted; other fonts are
+  reported honestly as unavailable.
+
+## 1.16.3 (2026-11-22)
+- **ADPCM audio now plays.** WAV files encoded with IMA/DVI ADPCM and Microsoft ADPCM (mono and stereo) are decoded
+  for the audio APC commands, as SyncTERM does through libsndfile. `SyncTERM:Q;libsndfileFormat` now reports both
+  ADPCM subtypes as supported, so a BBS that checks first will send them.
+
 ## 1.16.2 (2026-11-15)
 - **Fix: type-to-jump and `/` search in the file picker did nothing in 1.16.1.** The picker looked for a key code
   that the Windows and X11 windows never send for ordinary characters. It now accepts typed characters from every
@@ -181,7 +244,7 @@
 - Builds for four platforms: Windows 64-bit and 32-bit, Linux 64-bit and 32-bit. The 32-bit Windows build has the
   icon too. (The 32-bit Windows build could not be run here; it needs Windows 10 or newer.)
 - New **goterm-cli** for Linux (64/32-bit): the full application - dialing directory, menus, themes, scrollback,
-  ZMODEM/XMODEM/YMODEM, telnet/SSH/RLogin - drawn in a terminal with ANSI escape codes (24-bit or 256 colours),
+  ZMODEM/XMODEM/YMODEM, telnet/SSH/RLogin - drawn in a terminal with ANSI escape codes (24-bit or 256 colors),
   mouse and bracketed paste. `goterm-cli [-mode 80x25] [-256] [target]`; Alt+Z or Ctrl+] opens the online menu.
 - build.sh builds all targets into dist/.
 

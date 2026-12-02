@@ -1,4 +1,4 @@
-# GoTerm 1.16.2 - User Guide
+# GoTerm 1.19.1 - User Guide
 
 GoTerm is a Windows telnet/BBS terminal modelled on SyncTERM. Run `goterm.exe`; no installation is needed.
 Settings are stored in `%APPDATA%\GoTerm\config.json`.
@@ -17,7 +17,9 @@ Settings are stored in `%APPDATA%\GoTerm\config.json`.
 | F4 | Interface themes |
 | F5 or Alt+Q | Quick connect (host:port, host port, ssh://user@host) |
 | F6 | Local test pattern (colors, sixel, music) |
-| F7 | Import a SyncTERM `syncterm.lst` |
+| F7 | Import a SyncTERM `syncterm.lst` (file) |
+| U | Import a list: syncterm.bbsdev.net, ipingthereforeiam.com, any web address, or a file |
+| F9 | Check GitHub for a new GoTerm and update |
 | Q / F10 / Esc | Quit |
 
 Each entry has: name, address, port, connection type (telnet or raw), terminal type, screen mode
@@ -108,7 +110,7 @@ transfer progress numbers are shared, so start one transfer at a time. Works in 
 GoTerm implements the same audio protocol as SyncTERM, so BBS programs that stream or trigger sounds work: sounds
 are loaded (from the BBS as base64, or from files the BBS first stored in the cache), synthesised, queued on
 channels 2-15, faded, looped and waited on. The BBS can ask what is supported: GoTerm answers that these can be decoded: MP3 (Layer III), FLAC, Ogg Vorbis, and WAV, AIFF and AU
-(8/16/24/32-bit PCM, float, A-law, mu-law). Ogg Opus, and MP1/MP2 files, are not supported. Sound goes through the
+(8/16/24/32-bit PCM, float, A-law, mu-law, IMA and Microsoft ADPCM in WAV). Ogg Opus, and MP1/MP2 files, are not supported. Sound goes through the
 normal Sound setting (F2) and the per-entry "no sound" flag. On Linux the sound is sent to `paplay`, `pw-cat`,
 `aplay` or `play` - one of them has to be installed. Cached files live under your user cache folder in
 `GoTerm/cache/<host>_<port>/`.
@@ -166,13 +168,17 @@ the BBS clears it (Settings > "Keep screen in scrollback on clear"). Size: Setti
     goterm-cli [options] [host[:port] | ssh://user@host | rlogin://host | directory-entry-name]
 
 Without a target the dialing directory opens. Options: `-mode 80x25|80x28|80x30|80x43|80x50|80x60`, `-term TYPE`,
-`-user NAME`, `-256` (use the 256-colour palette instead of 24-bit colour; chosen automatically unless `COLORTERM` is
+`-user NAME`, `-256` (use the 256-color palette instead of 24-bit color; chosen automatically unless `COLORTERM` is
 `truecolor`). The terminal window must be at least as big as the BBS screen. Alt+Z or Ctrl+] opens the online menu;
 the mouse selects and copies (via OSC 52) and the wheel scrolls back; paste with your terminal's paste. Sixel graphics
 and sound-through-the-terminal are not available in the CLI (sound uses paplay/aplay if installed).
 
 
 ## Android
+
+Open the app's **Menu** for the display controls: *Screen rotation* (auto, landscape or portrait), *Full screen*
+(hides the status and navigation bars), *Stretch to fill the screen* and *Key bar* (hide it for more room; a small
+menu button stays in the top corner). Landscape with Full screen and Stretch on gives the largest picture.
 
 The `android/` folder in the source contains an Android Studio project. See `android/README.md` for how to build
 the APK. On the phone: tap = click, drag = scroll, long press + drag = select text, Back = Esc, and the bar under
@@ -203,9 +209,9 @@ file, and **S** switches the sort between name and last call. The permanent choi
 ## Selecting and copying text
 
 Drag with the mouse to select; the text is copied when you release (Settings > "Copy selection on release").
-If a BBS has switched on its own mouse support, a plain drag is sent to the BBS instead: hold **Shift** while
-dragging, or press **Alt+M** to turn BBS mouse off for that call. Settings > "Ignore BBS mouse requests" makes
-this permanent.
+Since 1.19.1 selecting, copying and pasting always work: BBS mouse support is ignored by default, so a drag or a
+click never reaches the BBS. To let a BBS use the mouse (clickable menus) press **Alt+M** for that call, or untick
+Settings > "Ignore BBS mouse (select/copy/paste)". While a BBS has the mouse, hold **Shift** to select.
 
 
 ## Uploading text and ANSI screens (ASCII and Raw)
@@ -275,6 +281,12 @@ accepted on first use and its fingerprint is saved in `known_certs` next to the 
 connection is refused (the same idea as `known_hosts` for SSH and SFTP). Plain `ftp` sends the password unencrypted;
 prefer ftpes, ftps or sftp.
 
+## Cozmo's Modem sound
+
+Settings > **Cozmo's Modem sound when connecting** plays an old modem handshake while GoTerm connects to a system.
+It is off by default. **Cozmo's Modem sound volume** chooses 25%, 50% or 100%. A dialing entry with "Mute sound"
+set stays silent.
+
 ## Graphics doors (sixel and JPEG XL)
 
 Synchronet's SyncDOOM, SyncDuke and similar doors draw the game as an image. GoTerm supports both ways they do it:
@@ -283,4 +295,43 @@ itself like SyncTERM (CTerm revision 1.332, JPEG XL supported), which makes the 
 JPEG XL decoding is done in software; on a slow computer a lower-quality setting on the host (higher
 `jxl_distance`) or the sixel tier (host setting `tier=sixel`) is lighter.
 
+Pictures can be layered through masks (`MFILE=` with a stored P4 PBM file, or `MASK=`), as in Funeral Quest: the
+background is drawn first, then the foreground only where the mask has a 1 bit. A missing mask draws the whole picture.
+
 The JPEG XL decoder is third-party code under the MIT license (`source/third_party/jxl/LICENSE`).
+
+## RIPscrip graphics
+
+RIPscrip (RIP) is the vector graphics protocol that some BBSes use for pictures, menus and clickable buttons.
+It is off by default: turn it on in Settings > **RIPscrip graphics (next call)** (1.54 or 3.0), then dial. The setting
+applies to the next call.
+
+When it is on, GoTerm answers the host's RIP query (`ESC [ !`) with the RIPscrip version, as SyncTERM does. The first
+RIP command the host sends switches the screen to a 640x350 picture with an 80-column text window on top: ordinary BBS
+text and ANSI colors are drawn into that window with the 8x8 font, and the picture is scaled to the window.
+
+What works: lines, rectangles, bars, circles, ovals, arcs, pie slices, polygons, polylines, Bezier curves, flood fill,
+fill patterns, line styles and widths, XOR write mode, the 16-color EGA palette (and palette changes), the bitmap font
+and the ten Borland stroke fonts (any size, horizontal or vertical), viewports and text windows, copy region, get and
+put image (clipboard), **mouse regions** and **buttons** (with bevel, chisel, sunken and recessed styles, invert on
+click, radio and checkbox groups, hot keys) that send their command to the host. Typing a button's hot key presses it.
+
+Not done yet: icon (.ICN) buttons and icons, the text variables ($DATE$ and so on), scene files, the RIPscrip 2 and 3
+polygon-Bezier commands, SkyPix, and sound. These are accepted and ignored.
+
+The RIPscrip engine is a port of the one in SyncTERM (ripper.c, GPL-2.0-or-later, by Stephen Hurd and contributors),
+including its tables and the BGI-compatible drawing. See NOTICE.md.
+
+## Updating GoTerm
+GoTerm looks at the newest release on github.com/mro-1337/goterm a few seconds after it starts (turn this off
+in Settings > Updates... > *Check for updates at start-up*). Press **F9** (or Settings > Updates... > *Check
+for updates now*) to check by hand.
+
+When a newer version exists a box shows what is new with three buttons: **Update** downloads the zip for your
+system over HTTPS, takes the program out of it, checks it is a real executable and replaces the running
+program; **Later** asks again next start; **Skip** stops asking about that version. On Windows and the Linux
+window version GoTerm then offers to restart itself; the Linux terminal version (`goterm-cli`) asks you to
+start it again. Windows keeps the old program as `goterm.exe.old` for one run and deletes it at the next start.
+If the folder is write-protected the update fails with a message and nothing is changed; download the zip from
+the release page instead. The Android app does not update itself: it tells you a new version exists and where the
+APK is (github.com/mro-1337/goterm.android/releases). Versions before 1.19.0 cannot update themselves.
