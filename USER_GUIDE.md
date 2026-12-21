@@ -1,6 +1,8 @@
 # GoTerm 1.19.3 - User Guide
 
-GoTerm is a Windows telnet/BBS terminal modelled on SyncTERM. Run `goterm.exe`; no installation is needed.
+GoTerm is a telnet/BBS terminal 
+
+Run `goterm.exe`; no installation is needed.
 Settings are stored in `%APPDATA%\GoTerm\config.json`.
 
 ## Dialing directory
