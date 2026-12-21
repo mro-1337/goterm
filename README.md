@@ -1,6 +1,6 @@
 # GoTerm 1.19.3
 
-A Telnet / SSH / RLogin BBS terminal modelled on SyncTERM, with a built-in FTP/FTPS/SFTP two-panel file manager.
+A golang Telnet / SSH / RLogin BBS terminal  with a built-in FTP/FTPS/SFTP two-panel file manager.
 Windows (x64, x86, arm64), Linux (x64, x86, arm64, arm; window and terminal versions) and Android.
 Written in Go (standard library plus vendored x/crypto, x/sys and small audio/image decoders).
 
