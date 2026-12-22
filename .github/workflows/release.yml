@@ -9,29 +9,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble
+      - name: Assemble the uploaded pieces
         run: |
           set -e
-          cd parts
-          for p in *.part00; do b="${p%.part00}"; cat "$b".part* > "../$b"; done
-          cp SHA256SUMS.txt ..
-          cd ..
+          V=$(tr -d ' \r\n' < parts/DONE)
+          echo "V=$V" >> "$GITHUB_ENV"
+          while read -r sum name; do
+            name="${name#\*}"
+            cat parts/"$name".part* > "$name"
+          done < parts/SHA256SUMS.txt
+          cp parts/SHA256SUMS.txt SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           git rm -rq parts
-          rm -f SHA256SUMS.txt
-          V=$(cat parts/DONE 2>/dev/null || true)
-      - name: Release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          V=1.19.4
-          awk '/^## /{n++} n==1' CHANGELOG.md > notes.md || echo "GoTerm $V" > notes.md
+          awk '/^## /{n++} n==1' CHANGELOG.md > notes.md
           gh release delete "v$V" -y --cleanup-tag 2>/dev/null || true
-          gh release create "v$V" goterm-$V-*.zip --title "GoTerm $V" --notes-file notes.md --latest
+          gh release create "v$V" goterm-$V-*.zip SHA256SUMS.txt --title "GoTerm $V" --notes-file notes.md --latest
           rm -f notes.md
           git config user.name github-actions
           git config user.email actions@github.com
-          git add -A goterm-$V-*.zip
-          git commit -m "GoTerm $V zips [skip ci]" || true
+          git add -A goterm-$V-*.zip SHA256SUMS.txt
+          git commit -m "GoTerm $V zips [skip ci]"
           git push
