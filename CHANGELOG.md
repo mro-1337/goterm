@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.19.5 (2026-12-22)
+- Pressing Enter with text selected copies the selection and no longer sends Enter to the BBS.
+- The Online menu says "Upload file(s)..." and "Download file(s)..." (you pick the protocol next), not ZMODEM.
+- **BananaCom theme** (a tribute to BananaCom): choose it in the color schemes and GoTerm becomes a
+  BananaCom-style terminal: main screen with banner, status line (link, rate, online time), Alt-M menu, simple dialing
+  directory, help, file/ANSI viewer, system stats, "More" options and a settings menu holding all GoTerm settings.
+  Terminal tabs are off by default and can be turned on. Pick another theme and GoTerm goes back to its own screens.
+  Also: display rate (300 to 115200 bps), text capture to a file, real system stats.
+  In BananaCom's More menu there is one Upload and one Download item; each asks for the protocol.
+
+## 1.19.4 (2026-12-21)
+- **Bank, Di-Mart and similar JPEG XL pictures no longer render black.** The decoder subtracted 128 from an unsigned
+  colour setting, which wrapped around when a file stored 127. Now done with signed numbers.
+- The updater accepts release tags with a capital V.
+- Picture problems (never stored, bad data, missing mask) are logged to jxl.log as well as decode errors.
+- **JPEG XL pictures now decode correctly.** Three of the four AFV block types (the mirrored ones) were drawn
+  unmirrored, which tore edges and left chunks of wrong colour in lossy pictures such as Funeral Quest's. Checked
+  against libjxl on real door pictures: every block type now matches (PSNR 60+ dB, was 27).
+- JPEG XL pictures with an alpha channel now blend with the screen (alpha 0 leaves it alone, 255 replaces it).
+- A picture that cannot be decoded is logged to **jxl.log** (next to config.json) so a missing picture can be traced.
+- The name "SyncTERM Blue" theme is now "Classic Blue"; "modeled after" wording removed from the docs.
+
 ## 1.19.3 (2026-12-02)
 - **F-keys are in order** in the dialing directory legend and Help: F1, F2, F4, F9, F10.
 - **Click or tap any command in the legend** under the dialing list and it runs, same as pressing its key.
@@ -160,7 +182,7 @@
 - Directory footer lists the new S / D / U keys.
 
 ## 1.13.0 (2026-10-29)
-- The dialing directory is now saved in **goterm.lst** (SyncTERM-style INI, next to config.json). An existing
+- The dialing directory is now saved in **goterm.lst** (INI format, next to config.json). An existing
   directory in config.json is moved there automatically on first start.
 - **Remove duplicate entries** (D in the directory): same address, port and connection type; call counts and the
   latest call time are merged. Imports also skip entries you already have.
@@ -296,14 +318,14 @@
 ## 1.0.0 (2026-10-21)
 First numbered release.
 
-- Native Windows window (Win32, no third-party modules); SyncTERM-style dialing directory.
-- ANSI/ANSImation fidelity: CP437 fonts from SyncTERM (8x16, 8x14, 8x8), 9-dot cells, blink, ICE colors,
+- Native Windows window (Win32, no third-party modules); dialing directory.
+- ANSI/ANSImation fidelity: CP437 fonts (8x16, 8x14, 8x8), 9-dot cells, blink, ICE colors,
   scroll regions, scrollback, 16 / 256 / truecolor SGR.
 - Sixel graphics, ANSI music (CSI | / BananaCom / CSI M) and bell.
 - ZMODEM upload and download (auto-detected, tested against lrzsz sz/rz over telnet).
 - Telnet (IAC negotiation, NAWS, terminal type) and raw TCP connections.
 - Copy/paste: mouse selection copies on release; Alt+V / Shift+Ins / right-click paste.
-- Terminal palette defaults to SyncTERM's VGA colors (A8/54/FF); import from a console .reg file.
+- Terminal palette defaults to the standard VGA colors (A8/54/FF); import from a console .reg file.
 - Interface themes (17, including Black & White), separate from terminal colors; editable border
   characters; per-element colors with a 256-color picker; save your own themes.
 - Delete in the dialing directory is immediate (no prompt).

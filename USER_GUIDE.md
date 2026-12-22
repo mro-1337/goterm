@@ -1,8 +1,6 @@
-# GoTerm 1.19.3 - User Guide
+# GoTerm 1.19.5 - User Guide
 
-GoTerm is a telnet/BBS terminal 
-
-Run `goterm.exe`; no installation is needed.
+GoTerm is a telnet/SSH/BBS terminal for Windows and Linux in the spirit of the classic DOS-era terminal programs, with many more features. Run `goterm.exe`; no installation is needed.
 Settings are stored in `%APPDATA%\GoTerm\config.json`.
 
 ## Dialing directory
@@ -18,7 +16,7 @@ Settings are stored in `%APPDATA%\GoTerm\config.json`.
 | F3 | Terminal ANSI palette |
 | F4 | Interface themes |
 | F5 or Alt+Q | Quick connect (host:port, host port, ssh://user@host) |
-| F7 | Import a SyncTERM `syncterm.lst` (file) |
+| F7 | Import a `syncterm.lst` / `goterm.lst` list file |
 | U | Import a list: syncterm.bbsdev.net, ipingthereforeiam.com, any web address, or a file |
 | F9 | Check GitHub for a new GoTerm and update |
 | Q / F10 / Esc | Quit |
@@ -54,8 +52,8 @@ If a transfer fails, that file shows what the host and GoTerm exchanged.
 ## Colors
 There are two separate color systems:
 
-* **Terminal palette (F3)** - the 16 ANSI colors used by BBS screens. The default matches SyncTERM
-  (VGA levels A8/54/FF). Keys: arrows to choose color/channel, +/- or PgUp/PgDn to adjust, H hex entry,
+* **Terminal palette (F3)** - the 16 ANSI colors used by BBS screens. The default is the standard VGA palette
+  (levels A8/54/FF). Keys: arrows to choose color/channel, +/- or PgUp/PgDn to adjust, H hex entry,
   P presets, I import ANSI colors from a Windows console `.reg` file (e.g. FixANSIColors.reg),
   D reset one color, Z reset all.
 * **Interface themes (F4)** - colors of the dialing directory, menus and dialogs only. Arrow keys preview
@@ -70,6 +68,43 @@ border pieces and the desktop backdrop from the CP437 table (Enter) or by typing
 ICE colors, 9-dot cells, window scaling (fit / integer / stretch), smooth scaling, block cursor,
 scrollback lines, download directory, sound, bell, copy-on-select, default terminal type and
 screen mode, start fullscreen.
+
+## BananaCom theme
+
+BananaCom was a DOS terminal program (Copyright 1994, 1997 Paul Wheaton, Banana Programming). Pick **BananaCom** in the
+color schemes list (F4 in the dialing directory, or Settings > Color schemes) and GoTerm becomes a tribute to it:
+a plain terminal screen with the banner on top, a cyan status line at the bottom, grey single-line boxes and
+the BananaCom menu on **Alt-M** (you can also click "ALT-M-BananaCom Menu" on the status line).
+Every GoTerm feature is still there. Pick any other color scheme and the normal GoTerm screens and keys come back.
+
+The status line shows the link (`TELNET(host:port):FULL`), the display rate, `CAP` while text capture is on, and the online time.
+
+| Key | What it does |
+|---|---|
+| Alt-M | BananaCom menu: directory, edit, find a BBS, help, view a file, stats, updates, about, More, exit |
+| Alt-D / Alt-E | Dialing directory. Enter dials, Ins adds, Alt-E edits, Del removes; type the first letters of a name to jump to it |
+| Alt-F | Find a BBS (quick connect: host:port, ssh://user@host) |
+| Alt-I | Help |
+| Alt-V | View a text file or an ANSI picture (Alt-C copies it) |
+| Alt-Y | System stats: tabs, memory, free disk space, carrier, bytes in/out, queued data, rate, capture |
+| Alt-R | Display rate: slow the screen down to 300 ... 115200 bps like a modem, or full speed |
+| Alt-C | Clear screen |
+| Alt-H | Hang up |
+| Alt-T | Text capture: saves what the BBS sends, as text, to `capture-<date>.txt` in the download folder |
+| Alt-U | Upload (ZMODEM, YMODEM, XMODEM, ASCII, Raw). Downloads start by themselves |
+| Alt-B | Backscroll |
+| Alt-S | GoTerm settings: general, display, scrollback and cache, updates, color schemes, ANSI palette, interface colors, borders, directory tools, display rate, tabs, test |
+| Alt-Q | Test settings (the color and sound test) |
+| Alt-X | Exit GoTerm |
+
+**More** (in the BananaCom menu) lists the rest: Upload and Download (each asks which protocol: ZMODEM, YMODEM, YMODEM-G, XMODEM-CRC, XMODEM-1K, XMODEM, and ASCII/Raw for uploads), paste, copy, BBS mouse / text selection,
+sound, tabs, fullscreen and the screen mode.
+
+**Tabs are off** in BananaCom mode, as in the original: one BBS at a time, so hang up before dialing another. Turn them on in
+More (or Alt-S) and the mode works like GoTerm: Alt-N opens a tab, Alt-W closes it, Alt-1..9 or Alt-Left/Right switch, and dialing
+or finding a BBS while online opens a new tab. Alt-Z still opens the GoTerm online menu.
+
+Alt-M and Alt-V mean menu and view here, so the BBS-mouse toggle and paste are in More; Ctrl+V and Shift+Ins still paste.
 
 ## Building from source
 Requires Go 1.22+. Run `./build.sh` (tests, then a 64-bit Windows exe). `go run ./tools/mkicon`
@@ -201,7 +236,7 @@ turn on "Ignore host resize requests" in Settings (everywhere) or in a directory
 ## Directory file, duplicates, web import, sorting
 
 The dialing directory lives in `goterm.lst` in the GoTerm settings folder (Windows `%AppData%\GoTerm`, Linux
-`~/.config/GoTerm`). It is a SyncTERM-style list, so it can also be imported by other programs.
+`~/.config/GoTerm`). It is a plain INI-style list (one [Name] section per entry) that other BBS terminals can import too.
 
 In the directory: **D** removes duplicate entries, **U** or **F9** imports a list from a web address, **F7** imports a
 file, and **S** switches the sort between name and last call. The permanent choice is Settings > "Sort directory by".
